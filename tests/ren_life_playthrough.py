@@ -218,7 +218,7 @@ def late_v6(rom):
     game = Game(rom, "late-post", None)
     game.settle_frames = 30
     resume(game)
-    game.expect(">STAY IN THE FLAT", 14)
+    game.expect(">STAY IN THE FLAT", 13)
     game.press("a")
     open_post(game)
     for i, title in enumerate(TITLES):

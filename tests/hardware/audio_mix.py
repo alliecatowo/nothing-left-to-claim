@@ -123,6 +123,17 @@ void main(void) {
     effect(43, SFX_BRUSH);
     effect(44, SFX_PENCIL);
     effect(45, SFX_GLASS_TAPS);
+    audio_settings(1, 1);
+    play(46, AUDIO_TICKET_POCKET, 400);
+    play(47, AUDIO_TICKET_GLASS, 400);
+    audio_settings(0, 1);
+    play(48, AUDIO_TICKET_POCKET, 100);
+    play(49, AUDIO_TICKET_GLASS, 100);
+    audio_settings(1, 0);
+    play(50, AUDIO_TICKET_POCKET, 400);
+    play(51, AUDIO_TICKET_GLASS, 400);
+    audio_settings(0, 0);
+    play(52, AUDIO_TICKET_POCKET, 120);
     *scene = 255;
     while (1) vsync();
 }
@@ -139,6 +150,8 @@ CUES = (
     "night-service-reopening", "night-service-summer", "night-service-autumn", "night-service-winter",
     "forecast-reopening", "forecast-summer", "forecast-autumn", "forecast-winter",
     "paint-on-wood", "pencil-tick", "glass-taps",
+    "ticket-pocket", "ticket-glass", "pocket-physical", "glass-physical",
+    "pocket-score", "glass-score", "ticket-silent",
 )
 
 
@@ -147,7 +160,7 @@ def collect(rom):
     tracks = defaultdict(list)
     rate = game.sound.sample_rate
     try:
-        for _ in range(27000):
+        for _ in range(31000):
             game.tick(1, False, True)
             index = game.memory[0xC200]
             if index == 255:
@@ -208,8 +221,26 @@ def verify(tracks, rate):
     assert max(taps[:4]) > max(taps[10:16]) > 0
     assert not any(taps[4:10]) and not any(taps[16:])
     verify_matinee_and_year(tracks, rate)
+    verify_last_ticket(tracks, rate)
     for track in tracks.values():
         assert all(np.max(np.abs(pcm.astype(int))) < 127 for _, _, pcm in track)
+
+
+def verify_last_ticket(tracks, rate):
+    for ending in ("pocket", "glass"):
+        foley = tracks[f"{ending}-physical"]
+        score = tracks[f"{ending}-score"]
+        full = tracks[f"ticket-{ending}"]
+        assert channels(foley)[3] and channels(foley[20:]) == (0, 0, 0, 0)
+        assert channels(score[1:22]) == (0, 0, 0, 0)
+        assert channels(score[24:250])[0] and channels(score[24:280])[2]
+        assert not channels(score)[3]
+        assert all(abs(a - b) <= 2 for a, b in zip(channels(full[24:]), channels(score[24:])))
+        assert channels(full[-100:]) == (0, 0, 0, 0)
+    assert channels(tracks["pocket-physical"])[1] == 0 < channels(tracks["glass-physical"])[1]
+    assert channels(tracks["pocket-score"])[1] == 0 < channels(tracks["glass-score"])[1]
+    assert tone_peak(tracks["ticket-pocket"][24:36], rate, 440) > 3 * tone_peak(tracks["ticket-glass"][24:36], rate, 440)
+    assert channels(tracks["ticket-silent"]) == (0, 0, 0, 0)
 
 
 def verify_matinee_and_year(tracks, rate):

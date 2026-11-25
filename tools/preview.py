@@ -161,6 +161,7 @@ def package(vendor, rom=ROM, output=OUTPUT):
         (rom, f"rom/{rom.name}"),
         (ROOT / "preview-saves/day99.sav", "rom/day99.sav"),
         (ROOT / "preview-saves/day106.sav", "rom/day106.sav"),
+        (ROOT / "preview-saves/day365.sav", "rom/day365.sav"),
     ):
         shutil.copyfile(source, output / destination)
 

@@ -2,6 +2,8 @@
 *.sav
 !/preview-saves/day99.sav
 !/preview-saves/day106.sav
+!/preview-saves/day365.sav
+!/tests/fixtures/last-ticket-v8.sav
 *.ram
 .DS_Store
 __pycache__/

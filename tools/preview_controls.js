@@ -4,7 +4,7 @@ let replacingSave = false;
 let validationRom;
 let validationModule;
 const chapterId = new URLSearchParams(location.search).get("chapter");
-const sampleDay = chapterId === "day106" ? 106 : chapterId === "day99" ? 99 : 0;
+const sampleDay = [99, 106, 365].find(day => chapterId === "day" + day) || 0;
 
 function rememberValidationRom(romBuffer) {
   validationRom = new Uint8Array(romBuffer);

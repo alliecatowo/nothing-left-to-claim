@@ -12,7 +12,7 @@ enum {
     PIER_STEP_FRAMES = 14,
     MATINEE_STEP_FRAMES = 12,
     MATINEE_STEPS = 48,
-    MATINEE_CODA_STEPS = 24,
+    SHORT_CODA_STEPS = 24,
     YEAR_STEP_FRAMES = 9,
     YEAR_END_STEPS = 36,
     YEAR_LAST_WEEK = 38,
@@ -293,7 +293,7 @@ static const uint16_t matinee_answer[16] = {
 
 /* The room's final four bars. The opening figure comes back, then the
  * wavetable holds the tonic under a low D and lets the room go quiet. */
-static const uint16_t matinee_coda[MATINEE_CODA_STEPS] = {
+static const uint16_t matinee_coda[SHORT_CODA_STEPS] = {
     P_A4, 0, P_D5, P_FS5, 0, P_E5,
     P_G4, 0, P_B4, P_D5, 0, P_B4,
     P_E5, 0, P_CS5, P_A4, 0, 0,
@@ -347,6 +347,24 @@ static const uint16_t year_end[YEAR_END_STEPS] = {
 };
 static const uint16_t year_end_bass[12] = {
     W_D2, 0, W_D3, 0, W_G2, 0, W_B2, 0, W_A2, 0, W_D2, W_D3
+};
+
+/* The stamp settles before a note is heard. In the pocket, First Pot's
+ * three notes fold down into the coat. Under glass, the line rises, and
+ * a quieter second voice answers it across the empty counter. */
+static const uint16_t ticket_pocket[SHORT_CODA_STEPS] = {
+    0, 0, P_A4, 0, 0, P_FS4, 0, P_E4, 0, 0, 0, P_D4,
+    0, 0, 0, P_B3, 0, P_A3, 0, 0, P_D4, 0, 0, 0
+};
+static const uint16_t ticket_pocket_bass[8] = {
+    0, W_D3, 0, W_B2, 0, W_G2, W_A2, W_D2
+};
+static const uint16_t ticket_glass[SHORT_CODA_STEPS] = {
+    0, 0, P_D4, 0, P_FS4, 0, 0, P_A4, 0, 0, 0, 0,
+    P_E5, 0, 0, P_D5, 0, 0, 0, 0, 0, 0, 0, 0
+};
+static const uint16_t ticket_glass_bass[8] = {
+    0, W_D2, 0, W_G2, W_A2, W_D3, 0, W_D2
 };
 
 /* A soft, rounded bass wave with a small second harmonic. */
@@ -418,6 +436,14 @@ static const EffectFrame glass_taps[] = {
     { 3, P_B5, 0x31, 0x34, 0x21 }, { 9, 0, 0, 0, 0 },
     { 4, P_A5, 0x21, 0x34, 0x11 }
 };
+static const EffectFrame ticket_in_wool[] = {
+    { 3, 0, 0, 0x54, 0x21 }, { 5, 0, 0, 0x65, 0x31 },
+    { 4, 0, 0, 0x74, 0x21 }
+};
+static const EffectFrame ticket_on_glass[] = {
+    { 3, 0, 0, 0x35, 0x21 }, { 4, 0, 0, 0x44, 0x21 },
+    { 2, P_D6, 0x31, 0x35, 0x21 }, { 4, P_A5, 0x11, 0, 0 }
+};
 
 #define EFFECT(frames, duty, priority) \
     { frames, sizeof(frames) / sizeof((frames)[0]), duty, priority }
@@ -435,7 +461,9 @@ static const Effect effects[] = {
     EFFECT(bell, QUARTER_PULSE, 3),
     EFFECT(paint_stroke, THIN_PULSE, 2),
     EFFECT(pencil, THIN_PULSE, 2),
-    EFFECT(glass_taps, QUARTER_PULSE, 3)
+    EFFECT(glass_taps, QUARTER_PULSE, 3),
+    EFFECT(ticket_in_wool, THIN_PULSE, 4),
+    EFFECT(ticket_on_glass, THIN_PULSE, 4)
 };
 
 /* The band answers with the objects' transients on the 6/8 grid.
@@ -554,7 +582,7 @@ void audio_init(void) __banked {
 }
 
 void audio_scene(uint8_t cue) __banked {
-    if (cue > AUDIO_YEAR_FORECAST || cue == current_scene) return;
+    if (cue > AUDIO_TICKET_GLASS || cue == current_scene) return;
     if (cue == AUDIO_MATINEE_CODA && current_scene == AUDIO_MATINEE) {
         uint8_t in_bar = step % 6u;
         coda_wait = in_bar ? 6u - in_bar : 0;
@@ -573,6 +601,8 @@ void audio_scene(uint8_t cue) __banked {
     else if (vent_music(cue) && !closing_music(current_scene) && !vent_music(current_scene)) coda_step = 0;
     tape_pitch = tape_flutter = 0;
     current_scene = cue;
+    if (cue == AUDIO_TICKET_POCKET) audio_effect(SFX_TICKET_IN_WOOL);
+    else if (cue == AUDIO_TICKET_GLASS) audio_effect(SFX_TICKET_ON_GLASS);
 }
 
 void audio_pressure(uint8_t crowded) __banked {
@@ -913,6 +943,17 @@ static void play_music_step(void) {
         case AUDIO_YEAR_END:
             play_coda(year_end, year_end_bass, 30);
             break;
+        case AUDIO_TICKET_POCKET:
+            play_coda(ticket_pocket, ticket_pocket_bass, 18);
+            break;
+        case AUDIO_TICKET_GLASS:
+            play_coda(ticket_glass, ticket_glass_bass, 15);
+            if (!channel_borrowed(EFFECT_PULSE)) {
+                if (step == 9) pulse2(P_FS4, 0x22, 37, QUARTER_PULSE);
+                if (step == 17) pulse2(P_A4, 0x22, 39, QUARTER_PULSE);
+                if (step == 20) pulse2(P_D4, 0x12, 58, QUARTER_PULSE);
+            }
+            break;
         case AUDIO_FORECAST:
         case AUDIO_YEAR_FORECAST:
             play_forecast();
@@ -945,8 +986,9 @@ void audio_tick(void) __banked {
         --step_frames;
         return;
     }
-    if (current_scene == AUDIO_MATINEE_CODA || current_scene == AUDIO_YEAR_END) {
-        uint8_t end = current_scene == AUDIO_YEAR_END ? YEAR_END_STEPS : MATINEE_CODA_STEPS;
+    if (current_scene == AUDIO_MATINEE_CODA || current_scene == AUDIO_YEAR_END ||
+        current_scene == AUDIO_TICKET_POCKET || current_scene == AUDIO_TICKET_GLASS) {
+        uint8_t end = current_scene == AUDIO_YEAR_END ? YEAR_END_STEPS : SHORT_CODA_STEPS;
         if (coda_wait) {
             if (music_on) play_matinee();
             if (--coda_wait) ++step;

@@ -285,22 +285,9 @@ void prepare_home_ending(Message *out, char *text) BANKED {
     strcpy(text, home_ending()->text);
 }
 
-void draw_complete_actions(uint8_t cursor, uint8_t next_chapter) BANKED {
-    uint8_t i;
-    static const char *const between[] = {"Next chapter", "Watch the dawn", "Stay in the flat"};
-    static const char *const final[] = {"Stay in the flat", "Watch the dawn", "Ticket history"};
-    static const char *const matinee[] = {"Play the matinee", "Stay in the flat", "Ticket history"};
-    static const char *const keepsake[] = {"Stay in the flat", "Play the door call", "Ticket history"};
-    static const char *const year[] = {"Work next Friday", "Play the door call", "Stay in the flat"};
-    static const char *const year_quiet[] = {"Work next Friday", "Watch the dawn", "Stay in the flat"};
-    const char *const *choices = world.shift == MATINEE_FIRST_SHIFT - 1 ? matinee : world.shift == MATINEE_LAST_SHIFT ? (world.matinee_cue ? year : year_quiet) : next_chapter ? between : world.matinee_cue ? keepsake : final;
-    label(1, 12, world.shift == SHIFT_COUNT - 1 ? "A year at the door" : home_ending()->caption);
-    accent_label(1, 13, next_chapter ? "CHAPTER COMPLETE" : "CAMPAIGN COMPLETE");
-    for (i = 0; i < 3; ++i) {
-        if (i == cursor) focus_choice(1, 14 + i, 18, choices[i]);
-        else label(2, 14 + i, choices[i]);
-    }
-    label(1, 17, "A CHOOSE    B TITLE");
+void draw_chapter_caption(void) BANKED {
+    label(1, 12, home_ending()->caption);
+    accent_label(1, 13, "CHAPTER COMPLETE");
 }
 
 void draw_flat_actions(uint8_t focus, uint8_t invite) BANKED {

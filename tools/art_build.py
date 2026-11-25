@@ -10,6 +10,7 @@ from art_turns import turn_scenes
 from art_new_belongings import new_belonging_scenes
 from art_paper_letters import paper_details, paper_scenes
 from art_pocket_keepsakes import pocket_scenes
+from art_last_ticket import last_ticket_scenes
 from art_waiting import WAIT_BASES, waiting_fit, wide_turns
 from art_city_visitors import annual_closeups, kit_closeup, scenes as city_scenes
 from art_night_bus import night_bus
@@ -166,6 +167,7 @@ def scenes():
     yield from wide_turns()
     yield from paper_details()
     yield from pocket_scenes()
+    yield from last_ticket_scenes()
 
 
 def public_exchange(im, x, date):

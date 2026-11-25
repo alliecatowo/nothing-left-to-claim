@@ -16,7 +16,7 @@ void draw_plain_item(uint8_t id) BANKED;
 void draw_counter_clock(void) BANKED;
 void draw_help(uint8_t page) BANKED;
 void draw_counter_action(uint8_t beat) BANKED;
-void draw_complete_actions(uint8_t cursor, uint8_t next_chapter) BANKED;
+void draw_chapter_caption(void) BANKED;
 void prepare_home_ending(Message *out, char *text) BANKED;
 void draw_flat_actions(uint8_t focus, uint8_t invite) BANKED;
 

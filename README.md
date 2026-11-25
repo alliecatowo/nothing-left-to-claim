@@ -4,7 +4,7 @@ Run the coat check beneath HERE, FOR NOW for a year in Vesper. Check belongings 
 
 ![Val changing shoes, the Electrician and Min at the counter, and the objects in their coat pockets](media/at-the-counter.png)
 
-The [cartridge preview](https://github.com/alliecatowo/nothing-left-to-claim/releases/tag/preview-d6ed9e8e) includes the playable `.gbc`, a short film with the game’s music, and a silent GIF. To play away from the development machine, load the `.gbc` in a Game Boy Color emulator.
+The [finished game and trailer](https://github.com/alliecatowo/nothing-left-to-claim/releases/tag/v1.0.0) include the playable `.gbc` and a gameplay film with the cartridge score. Load the `.gbc` in a Game Boy Color emulator to play. The earlier [*The Last Boat* preview](https://github.com/alliecatowo/nothing-left-to-claim/releases/tag/preview-d6ed9e8e) also has a short film and a silent GIF.
 
 The Game Boy Color campaign opens on days 1, 8, and 15. A second chapter follows the club through day 71. A third opens the room at sunrise on days 78, 85, and 92. From there you can take every Friday through Day 365. Ren works 53 Fridays and one extra Monday, making 54 playable shifts. Fourteen recurring visitors bring 44 separately tracked belongings to the sixteen-hook rack. Three coats also carry optional pocket keepsakes.
 
@@ -12,7 +12,9 @@ The Game Boy Color campaign opens on days 1, 8, and 15. A second chapter follows
 
 Open the [local player](http://127.0.0.1:8726/) in the Codex browser while the preview server is running. The player runs the compiled cartridge in Binjgb. Click the screen to focus the game and enable audio. The browser sound button mutes the player without changing cartridge settings.
 
-Two playable checkpoints have their own browser save slots. Press **Z** on **Return to work** to meet Kit on [Day 99](http://127.0.0.1:8726/?chapter=day99) or find Val on the boot bench on [Day 106](http://127.0.0.1:8726/?chapter=day106).
+The playable checkpoints each have their own browser save slot. Press **Z** on **Return to work** to meet Kit on [Day 99](http://127.0.0.1:8726/?chapter=day99) or find Val on the boot bench on [Day 106](http://127.0.0.1:8726/?chapter=day106).
+
+To try the ending, open the [final Friday checkpoint](http://127.0.0.1:8726/?chapter=day365). It starts at the beginning of Ren’s last scheduled shift and uses a third, separate browser save. You can work that shift, spend the evening at home and play the following Friday’s epilogue. The final menu keeps Ren’s flat, ticket history and last ticket within reach.
 
 | Action | Browser | Handheld |
 |---|---|---|

@@ -5,6 +5,8 @@
 #include "year.h"
 #include "expressions.h"
 #include "game_help.h"
+#include "completion.h"
+#include "year_ending.h"
 #include "opening_service.h"
 #include "rack_ui.h"
 #include "belongings.h"
@@ -27,13 +29,13 @@
 
 enum {
     TITLE, COUNTER, TEXT, MENU, RACK, INSPECT, HOME, OBJECTS, MORNING, COMPLETE,
-    WINDOW, HISTORY, INTRO, CLOSING_SHEET, FLAT_NOTES, SHIFT_DATE, SOUNDCHECK, FLAT_WORKBOOK
+    WINDOW, HISTORY, INTRO, CLOSING_SHEET, FLAT_NOTES, SHIFT_DATE, SOUNDCHECK, FLAT_WORKBOOK, YEAR_TICKET
 };
 enum { CHECK_ATTACHMENT, JACKET_ONLY, JACKET_WITH_PHOTO };
 enum {
     NEXT_COUNTER, NEXT_BEAT, NEXT_ROUTE, NEXT_HOME, NEXT_PRIVATE,
     NEXT_RACK, NEXT_PUBLIC_REPLY, NEXT_PUBLIC_DONE, NEXT_MORNING, NEXT_INSPECT,
-    NEXT_OPERATE, NEXT_AFTER_HANDOFF, NEXT_ENDING, NEXT_AFTER_ENCORE, NEXT_INTAKE_RACK, NEXT_LEAVE_WORK
+    NEXT_OPERATE, NEXT_AFTER_HANDOFF, NEXT_ENDING, NEXT_AFTER_ENCORE, NEXT_INTAKE_RACK, NEXT_LEAVE_WORK, NEXT_YEAR_TICKET
 };
 enum {
     CH_RESTART, CH_ROSE_HOLD, CH_BLUE_HOLD, CH_PRIVATE, CH_LOST, CH_FLOWERS, CH_LIGHTER,
@@ -96,9 +98,18 @@ static void message(const Message *line, uint8_t next) {
     screen_mode = TEXT;
 }
 
+static void open_year_ticket(uint8_t resume_filed) {
+    year_ticket_open(resume_filed);
+    screen_mode = YEAR_TICKET;
+}
+
 static void show_ending(void) {
+    if (world.shift == SHIFT_COUNT - 1 && year_ticket_filed()) {
+        open_year_ticket(1);
+        return;
+    }
     campaign_prepare_ending();
-    message(&campaign_message, NEXT_ENDING);
+    message(&campaign_message, world.shift == SHIFT_COUNT - 1 ? NEXT_YEAR_TICKET : NEXT_ENDING);
 }
 
 static void menu(uint8_t kind, const char *title, const char *const *options, uint8_t count) {
@@ -1071,6 +1082,9 @@ static void dispatch(uint8_t next) {
             checkpoint();
             open_counter();
             break;
+        case NEXT_YEAR_TICKET:
+            open_year_ticket(0);
+            break;
         case NEXT_ENDING:
             world.service_flags &= ~SERVICE_EPILOGUE_PENDING;
             checkpoint();
@@ -1291,15 +1305,17 @@ static void belongings_input(uint8_t key) {
 
 static void draw_home(void) {
     if (screen_mode == COMPLETE)
-        draw_complete_actions(chapter_focus, world.shift < SHIFT_COUNT - 1);
+        completion_draw(chapter_focus);
     else draw_flat_actions(home_focus, in_campaign() && campaign_home_invite());
 }
 
 static void redraw(void) {
-    uint8_t i, row;
+    uint8_t i, row, last_menu = screen_mode == COMPLETE && world.shift == SHIFT_COUNT - 1;
     if (paused ? help_page == WORKBOOK_PAGE : screen_mode == FLAT_WORKBOOK) screen_begin(workbook_art());
     else if (paused || screen_mode == RACK || (screen_mode == OBJECTS && object_cursor != NO_ITEM) ||
         screen_mode == HISTORY) screen_begin(ART_NONE);
+    else if (last_menu) screen_begin(year_ticket_saved_art());
+    else if (screen_mode == YEAR_TICKET) screen_begin(year_ticket_art());
     else if (screen_mode == SOUNDCHECK) screen_begin(ART_SOUND_DESK);
     else if (screen_mode == CLOSING_SHEET) screen_begin(ART_CLOSING_SHEET);
     else if (screen_mode == FLAT_NOTES) screen_begin(notes_art());
@@ -1309,10 +1325,10 @@ static void redraw(void) {
     else if (screen_mode == MENU && menu_kind == CH_RADIO) screen_begin(ART_RADIO);
     else if (screen_mode == INSPECT) screen_begin(pocket_layer ? pocket_scene : inspection_art(inspect_id, inspect_view, open_zip, flash_frames));
     else screen_begin(background());
-    if (!paused && (screen_mode == COUNTER || screen_mode == TEXT || screen_mode == HOME ||
+    if (!paused && !last_menu && (screen_mode == COUNTER || screen_mode == TEXT || screen_mode == HOME ||
         screen_mode == COMPLETE || screen_mode == MORNING ||
         (screen_mode == MENU && menu_kind != CH_RESTART))) draw_status_bar(visit_scene, at_work(), at_morning());
-    if (!paused && !visit_scene && !at_work() &&
+    if (!paused && !last_menu && !visit_scene && !at_work() &&
         (screen_mode == HOME || screen_mode == COMPLETE || screen_mode == TEXT ||
          screen_mode == WINDOW)) draw_home_objects();
     if (paused) {
@@ -1352,6 +1368,7 @@ static void redraw(void) {
             accent_label(1, 17, "SEL RACK      B LOG");
             break;
         case SOUNDCHECK: matinee_sound_draw(); break;
+        case YEAR_TICKET: year_ticket_draw(); break;
         case CLOSING_SHEET:
             draw_closing_sheet();
             break;
@@ -1721,32 +1738,40 @@ static void input(uint8_t key) {
             if (key & J_B) leave_window(0);
             else if (key & J_A) leave_window(1);
             break;
-        case COMPLETE: {
-            uint8_t next_chapter = world.shift < SHIFT_COUNT - 1;
-            if (key & J_UP) chapter_focus = (chapter_focus + 2) % 3;
-            else if (key & J_DOWN) chapter_focus = (chapter_focus + 1) % 3;
-            else if (next_chapter && ((key & J_SELECT) || ((key & J_A) && !chapter_focus)))
-                start_next_shift();
-            else if (key & J_A) {
-                if (chapter_focus == 1 && (!next_chapter || world.shift == MATINEE_LAST_SHIFT) && world.matinee_cue) {
+        case YEAR_TICKET:
+            switch (year_ticket_input(key)) {
+                case TICKET_COMMITTED: checkpoint(); break;
+                case TICKET_FINISHED: dispatch(NEXT_ENDING); break;
+            }
+            break;
+        case COMPLETE:
+            switch (completion_input(key, &chapter_focus)) {
+                case END_NEXT: start_next_shift(); break;
+                case END_DAWN: watch_window(); break;
+                case END_HISTORY: open_history(); break;
+                case END_CALL:
                     audio_scene(AUDIO_HOME);
                     matinee_sound_open();
                     screen_mode = SOUNDCHECK;
-                } else if (chapter_focus == 1 && world.shift != MATINEE_FIRST_SHIFT - 1) watch_window();
-                else if (chapter_focus == 2 && (!next_chapter || world.shift == MATINEE_FIRST_SHIFT - 1)) open_history();
-                else {
+                    break;
+                case END_TICKET:
+                    world.service_flags |= SERVICE_EPILOGUE_PENDING;
+                    checkpoint();
+                    open_year_ticket(0);
+                    break;
+                case END_FLAT:
                     world.service_flags |= SERVICE_STAY_AT_HOME;
                     checkpoint();
+                    home_audio();
                     open_home();
-                }
-            }
-            else if (key & J_B) {
-                title_cursor = 1;
-                screen_mode = TITLE;
-                audio_scene(AUDIO_TITLE);
+                    break;
+                case END_TITLE:
+                    title_cursor = 1;
+                    screen_mode = TITLE;
+                    audio_scene(AUDIO_TITLE);
+                    break;
             }
             break;
-        }
     }
 }
 

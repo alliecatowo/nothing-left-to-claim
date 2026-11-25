@@ -39,6 +39,9 @@ SECTIONS = (
     ("inventory", "Inventory icons", "The inventory"),
 )
 NAMES = {
+    "year-ticket-held": "Ren’s last ticket",
+    "year-ticket-pocket": "The darned lining",
+    "year-ticket-glass": "Under the counter glass",
     "paper-ferry-stencil": "The ferry stencil", "paper-bus-transfer": "Kit’s transfer",
     "paper-set-list": "June’s set list",
     "paper-ferry-thumb": "Ren’s thumb against the stencil",
@@ -82,7 +85,7 @@ def plate_label(name):
 
 
 def plate_section(number, name):
-    if name.startswith(("ren-post-", "paper-")) or name in ("flat-notes", "ren-workbook"):
+    if name.startswith(("ren-post-", "paper-", "year-ticket-")) or name in ("flat-notes", "ren-workbook"):
         return "papers"
     if (name.startswith("pocket-") or 3 <= number <= 22 or 45 <= number <= 51 or 54 == number or
         56 <= number <= 84 or 116 <= number <= 125 or 144 <= number <= 149 or 211 <= number <= 218):

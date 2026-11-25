@@ -2,6 +2,18 @@
 
 24 November 2026 · Original audit of Game Boy Color build `33aa9e388e5a`
 
+## The last Friday
+
+On the previous cartridge I played both versions of the anniversary. Ivo either took the keys or pulled a second chair up to the rail. Ren went home, slept, read three lines, and landed on the same completion menu. The two choices already implied different futures. The missing part was the first ordinary night of living in one of them.
+
+Day 365 now gives Ren a customer’s view of the job. You check in your own darned coat, collect it on ticket 83 and decide who will work Fridays. After the final night at home, the epilogue jumps to the following Friday. If you handed Ivo the desk, you can come downstairs to hear a song. If you chose to share the job, he has already set out two cups. The playable calendar still ends on Day 365.
+
+At the counter, something from your year comes back. The long coat can brush your knee, still fit its owner, or still be upstairs where you carried it. If you and the Regular spoke about the photograph, the way he handles his cuff can carry the memory instead. A second detail belongs to Ren’s life outside work. Someone who left the letters unopened and declined every outing can still know the squeaky hinge well enough to reach for the oil at the same instant as Ivo.
+
+The last input is to put the punched ticket somewhere. Under glass it fills the pale square Ren saw at closing. Inside the coat it lies against the map lining, across a bus stop that no longer exists. Either placement can close either working arrangement. There are four last lines, two sound cues that die away into room tone and silence, and enough time to leave the final image on screen. The flat and ledger remain accessible. A replay keeps the ticket where the player left it and remembers the personal detail as it was that night.
+
+The completed cartridge has 247 illustrations and eight available scene IDs. The gallery includes the three ticket drawings. [Play the last shift](http://127.0.0.1:8726/?chapter=day365) · [The final ticket artwork](http://127.0.0.1:8726/art/papers.html#year-ticket-held)
+
 ## What made it into the year
 
 The first fifteen playable shifts still take Ren from Day 1 to Day 92. The date counts days in Vesper, including the ones when Ren is away. The finished year adds thirty-nine playable Fridays. The last shift is number 54, on Day 365. Across the year Ren works fifty-three Fridays and one Monday.

@@ -7,6 +7,7 @@
 #include "ledger.h"
 #include "visitors.h"
 #include "ren_life.h"
+#include "year_ending.h"
 #include "workbook.h"
 #include <gb/gb.h>
 #include <string.h>
@@ -187,6 +188,9 @@ static uint8_t valid_state(const uint8_t *bytes, uint8_t version, uint16_t lengt
         if (version < JOURNAL_VERSION && p[1] && (!p[2] || p[2] > dates[bytes[0]])) return 0;
         if (version >= YEAR_VERSION && (date_value(p[2], p[4], 16) > 365 || date_value(p[3], p[4], 32) > 372)) return 0;
         if (id >= ITEM_RED_SCORE && p[5] > 1) return 0;
+        if (id == ITEM_REN_COAT && p[5] && (bytes[0] != SHIFT_COUNT - 1 ||
+            bytes[2] != PHASE_COMPLETE || !(p[5] & TICKET_PLACE_MASK) ||
+            (p[5] & TICKET_PLACE_MASK) > TICKET_GLASS || (p[5] >> 2) >= TICKET_MEMORIES)) return 0;
         if (place == LOC_NESTED && id != ITEM_PHOTO) return 0;
         if (version != 1 && (p[6] >= SPEAKER_COUNT || p[7] >= SPEAKER_COUNT)) return 0;
         if (version >= JOURNAL_VERSION) {

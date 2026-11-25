@@ -32,6 +32,11 @@ async function main() {
   const valStart = new Uint8Array(readFileSync(resolve(preview, "rom/day106.sav")));
   assert.equal(accepts(valStart), true);
   assert.notDeepEqual(valStart, previewStart);
+  const finaleStart = new Uint8Array(readFileSync(resolve(preview, "rom/day365.sav")));
+  assert.equal(accepts(finaleStart), true);
+  const finaleSlot = new SaveFiles(browserStorage, SAVE_KEY + ".day365");
+  finaleSlot.write(finaleStart);
+  assert.deepEqual(new SaveFiles(browserStorage, SAVE_KEY + ".day365").current, finaleStart);
   const separate = new SaveFiles(browserStorage, SAVE_KEY + ".day99");
   assert.equal(separate.current, null);
   separate.write(previewStart);

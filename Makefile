@@ -35,6 +35,7 @@ verify: $(ROM) test
 	"$(PYBOY_PY)" -B tests/paper_letters_playthrough.py $(ROM) --frames $(BUILD)/paper-frames
 	"$(PYBOY_PY)" -B tests/new_belongings_playthrough.py $(ROM) --frames $(BUILD)/belonging-frames
 	"$(PYBOY_PY)" -B tests/pocket_playthrough.py $(ROM) --frames $(BUILD)/pocket-frames
+	"$(PYBOY_PY)" -B tests/last_ticket_playthrough.py $(ROM)
 	"$(PYBOY_PY)" -B tests/kit_motion.py $(ROM) --frames $(BUILD)/kit-motion
 	"$(PYBOY_PY)" -B tests/campaign_playthrough.py $(ROM) --frames $(BUILD)/campaign-frames --runtime $(BUILD)/campaign-runtime --art-build $(BUILD)
 
