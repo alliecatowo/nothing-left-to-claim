@@ -4,7 +4,7 @@ Run the coat check beneath HERE, FOR NOW for a year in Vesper. Check belongings 
 
 ![Val changing shoes, the Electrician and Min at the counter, and the objects in their coat pockets](media/at-the-counter.png)
 
-The [finished game and trailer](https://github.com/alliecatowo/nothing-left-to-claim/releases/tag/v1.0.0) include the playable `.gbc` and a gameplay film with the cartridge score. Load the `.gbc` in a Game Boy Color emulator to play. The earlier [*The Last Boat* preview](https://github.com/alliecatowo/nothing-left-to-claim/releases/tag/preview-d6ed9e8e) also has a short film and a silent GIF.
+The [1.0 release](https://github.com/alliecatowo/nothing-left-to-claim/releases/tag/v1.0.0) includes the playable cartridge, the **three-minute official story trailer**, and a separate gameplay film. The story trailer follows a marked cigarette to the last ferry, with original illustrations, cartridge footage and a stereo score. Load the `.gbc` in a Game Boy Color emulator to play. The earlier [*The Last Boat* preview](https://github.com/alliecatowo/nothing-left-to-claim/releases/tag/preview-d6ed9e8e) also has a short film and a silent GIF.
 
 The Game Boy Color campaign opens on days 1, 8, and 15. A second chapter follows the club through day 71. A third opens the room at sunrise on days 78, 85, and 92. From there you can take every Friday through Day 365. Ren works 53 Fridays and one extra Monday, making 54 playable shifts. Fourteen recurring visitors bring 44 separately tracked belongings to the sixteen-hook rack. Three coats also carry optional pocket keepsakes.
 

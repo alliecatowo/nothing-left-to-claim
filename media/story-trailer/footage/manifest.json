@@ -1,0 +1,108 @@
+{
+  "rom_sha256": "ede46adbe811ea0a848b31623640957a711d10e48dbdb476c93136bc0f3cc6af",
+  "width": 160,
+  "height": 88,
+  "fps": 24,
+  "stills": {
+    "n.113": {
+      "file": "n.113.png",
+      "scene": "pier-dawn",
+      "native_file": "113-pier-dawn.png",
+      "sha256": "6214caf52d797ee4d8b531cfe89f01be2a423543ac6c3b454a6fdea5ad113da4"
+    },
+    "n.117": {
+      "file": "n.117.png",
+      "scene": "ticket-punch-crescent-jaw",
+      "native_file": "117-ticket-punch-crescent-jaw.png",
+      "sha256": "0aec7eace92337be8d3e1b06303b66ddce0bcc7bd89b0f2a0337c06ef8914bd6"
+    },
+    "n.13": {
+      "file": "n.13.png",
+      "scene": "pool-photo-front",
+      "native_file": "13-pool-photo-front.png",
+      "sha256": "06c597897dd23d854ca621bca1a831bbb46afaf5233faa91a565d6dd0ca88d67"
+    },
+    "n.137": {
+      "file": "n.137.png",
+      "scene": "matinee-sound-desk",
+      "native_file": "137-matinee-sound-desk.png",
+      "sha256": "0ba79dec65ca835edf4e78a2b719bc951ec4ee456e6419a03c3bc0408106c807"
+    },
+    "n.142": {
+      "file": "n.142.png",
+      "scene": "june-listening-at-the-door",
+      "native_file": "142-june-listening-at-the-door.png",
+      "sha256": "af97805f3d10bda84ccbc4e570156ac7b8590e1714c1bcb0819d136fdc6706e7"
+    },
+    "n.143": {
+      "file": "n.143.png",
+      "scene": "sal-and-min-one-slip",
+      "native_file": "143-sal-and-min-one-slip.png",
+      "sha256": "425f316aa3e1698bbdfa086cb76a369d7e2516a11869180e045a11b14759ca2b"
+    },
+    "n.169": {
+      "file": "n.169.png",
+      "scene": "kit-night-bus",
+      "native_file": "169-kit-night-bus.png",
+      "sha256": "d64b36ad5ccea93cb251d4837220d46321ad7cf3e3027d9cde092c3bdfbc4aab"
+    },
+    "n.171": {
+      "file": "n.171.png",
+      "scene": "ren-post-rent-stub",
+      "native_file": "171-ren-post-rent-stub.png",
+      "sha256": "63fe8094b2bd3bc077e7af6ea6e3218f46d69bd17117441e29a1e9fd8f6bef29"
+    },
+    "n.183": {
+      "file": "n.183.png",
+      "scene": "kit-at-the-door",
+      "native_file": "183-kit-at-the-door.png",
+      "sha256": "4303ec12c22a77eddfedebd4e396e2e1fa870771cffc3f4513fb80588ee9361e"
+    },
+    "n.219": {
+      "file": "n.219.png",
+      "scene": "paper-ferry-stencil",
+      "native_file": "219-paper-ferry-stencil.png",
+      "sha256": "4bb9db77001290284615f71e8a604116690111b94867e1f8162b9a27ba221f4c"
+    },
+    "n.239": {
+      "file": "n.239.png",
+      "scene": "pocket-lighthouse",
+      "native_file": "239-pocket-lighthouse.png",
+      "sha256": "74f555197eb6871b4541e3b47abd7d4ebe9ffcdb1ce5a331f86d1f1c05958d97"
+    },
+    "n.240": {
+      "file": "n.240.png",
+      "scene": "pocket-pilgrim",
+      "native_file": "240-pocket-pilgrim.png",
+      "sha256": "77d73c8bb2726535ed26558f6c6c63d61a1854d0c0a5b6e4adb93c0a45bb9256"
+    },
+    "n.242": {
+      "file": "n.242.png",
+      "scene": "pocket-amber-bottle",
+      "native_file": "242-pocket-amber-bottle.png",
+      "sha256": "2c8d8e70cdd546321b0f2fc578abb989317a98ca8c4d63eab850ee0cb6a4e179"
+    },
+    "n.243": {
+      "file": "n.243.png",
+      "scene": "pocket-sweet-peas",
+      "native_file": "243-pocket-sweet-peas.png",
+      "sha256": "1d89c31114cd15d7067fa087f0f67d5e5a09a35ce4312548adcb1d44f4461277"
+    },
+    "n.244": {
+      "file": "n.244.png",
+      "scene": "year-ticket-held",
+      "native_file": "244-year-ticket-held.png",
+      "sha256": "09052e307585f5ab4d98a0484e8ba63a69fd53f4ce9d6f827c789b167f80909d"
+    }
+  },
+  "live": {
+    "live.closing-counter": "live.closing-counter/take.json",
+    "live.coat-slip": "live.coat-slip/take.json",
+    "live.ella-armful": "live.ella-armful/take.json",
+    "live.hook-commit": "live.hook-commit/take.json",
+    "live.morning-floor": "live.morning-floor/take.json",
+    "live.nell-sign": "live.nell-sign/take.json",
+    "live.regular-stub": "live.regular-stub/take.json",
+    "live.val-shoes": "live.val-shoes/take.json"
+  }
+}

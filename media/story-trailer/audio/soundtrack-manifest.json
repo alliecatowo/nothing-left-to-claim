@@ -1,0 +1,39 @@
+{
+  "duration_seconds": 180,
+  "sample_rate": 48000,
+  "marks_seconds": {
+    "first knock": 0.72,
+    "hatch": 12.0,
+    "hook rhythm": 32.0,
+    "Room Six": 55.0,
+    "first pot": 76.0,
+    "bell": 83.5,
+    "punch": 85.0,
+    "zipper": 86.5,
+    "the room answers": 90.0,
+    "city doors": 100.0,
+    "ferry": 121.0,
+    "last boat line": 131.0,
+    "hands": 141.0,
+    "hatch turns": 161.0,
+    "title": 171.0,
+    "knock": 175.0,
+    "reply": 176.3
+  },
+  "sha256": "e50d06353bbb8d82a7a05f97313f500e44d6d1c211b0daa635979cc3d7483795",
+  "inputs": {
+    "opening-club": "d42cca2b0a68b83631f14133a0bd8573ba76d18e2f7e4d203eeb65d46511f693",
+    "rush": "f6f4123a6b6edafcc394a84fc3cf7d05c2236e6db02bf260d46f55c5830ee267",
+    "late-room": "cf2c97fe172f8d7607ffcf2e59a91f7713299751762ba77f263520659acf5d5d",
+    "dance": "4a53f057b528113a736576349785f85f3bdf482c7fd4333f35fb2e3cdc844626",
+    "glass-taps": "1cb9e76103e6ab593993913e367d57e9472d0e603c564792d4a802042614a719",
+    "glass-score": "b6a77105f94ed3cc5dd08d9a2e8e55a32857bc1701b3b1ba0845251199c3a4fb",
+    "pocket-score": "e54bc820f1a23f919589ea8ce1b097004fbc3b18833cb53611df56deaa13a03f",
+    "pocket-physical": "6404970431d857a1f82a933add75796bb27e23c6219258914be521bb9cb79ffa",
+    "glass-physical": "b344a77dfcdfe707d9299cde4d0956fd709e89dc7fcac98c258ecb84b2745ed8",
+    "pencil-tick": "990b2a47711dddbe8059ef39dcd3ad58318c4aaabb8e028810ee9c797706ece8",
+    "paint-on-wood": "a8eeb07d8827a9aec26ff8260eca3e39ecb1b3e88f9cbf87466e1e8ef37a24d2",
+    "practice-call": "ddf19b7c05fdd38094ae139da02765809fba7b1ab4ee577de9cd0f95239bfbff",
+    "doors-call": "d32f93bd2a2ca713183151200b1790badd00a956b52203d573307f531db20a03"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "take": "hook-commit",
+  "fps": 24,
+  "frame_rate": 24,
+  "frames": 60,
+  "width": 160,
+  "height": 88,
+  "changes": [
+    [
+      0,
+      "000.png"
+    ],
+    [
+      11,
+      "001.png"
+    ],
+    [
+      27,
+      "002.png"
+    ]
+  ],
+  "capture_rate": "262144/4389",
+  "capture_in": 50,
+  "capture_crop": [
+    0,
+    0,
+    160,
+    88
+  ],
+  "capture_frames": [
+    {
+      "file": "000.png",
+      "capture_file": "000.png",
+      "capture_frame": 0
+    },
+    {
+      "file": "001.png",
+      "capture_file": "001.png",
+      "capture_frame": 77
+    },
+    {
+      "file": "002.png",
+      "capture_file": "002.png",
+      "capture_frame": 115
+    }
+  ],
+  "rom_sha256": "ede46adbe811ea0a848b31623640957a711d10e48dbdb476c93136bc0f3cc6af"
+}
