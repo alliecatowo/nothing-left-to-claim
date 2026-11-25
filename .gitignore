@@ -1,0 +1,7 @@
+/build/
+*.sav
+!/preview-saves/day99.sav
+!/preview-saves/day106.sav
+*.ram
+.DS_Store
+__pycache__/
