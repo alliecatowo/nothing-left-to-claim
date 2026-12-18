@@ -1,5 +1,8 @@
 # Nothing Left to Claim
 
+[![Release](https://img.shields.io/github/v/release/alliecatowo/nothing-left-to-claim)](https://github.com/alliecatowo/nothing-left-to-claim/releases)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue)](#license)
+
 Run the coat check beneath HERE, FOR NOW for a year in Vesper. Check belongings in and out, choose what to say across the counter, and take the things you actually keep back to Ren's flat.
 
 ![Val changing shoes, the Electrician and Min at the counter, and the objects in their coat pockets](media/at-the-counter.png)
@@ -99,3 +102,9 @@ The [hardware test notes](tests/hardware/README.md) cover a separate SRAM diagno
 - `src/audio.c` contains the original four-channel score and effects. `art/README.md` describes the editable art and converter.
 
 The master specification is `Nothing_Left_to_Claim_Master_Specification.docx`. See [decisions](DECISIONS.md) for the save and cartridge layout and [credits](CREDITS.md) for project and tool attribution.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT license](LICENSE-MIT) at your option.
+
+Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in this project by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
